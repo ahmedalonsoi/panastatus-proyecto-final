@@ -7,6 +7,12 @@ Todos los cambios relevantes de este proyecto. Formato basado en
 ## [Sin publicar]
 
 ### Agregado
+- **Servidor MCP** de solo lectura (`panastatus-mcp`): resumen, servicios, detalle e
+  incidentes como herramientas para asistentes de IA; `.mcp.json` para Claude Code.
+- **Specs** en `docs/specs/`: outcome, arquitectura original y final, reglas de negocio,
+  API y MCP, modelo de datos, criterios de aceptación, backlog, agentes y AI log.
+- **Equipo de agentes**: roles en `.claude/agents/`, skills en `.claude/skills/`, reportes
+  de revisión en `docs/revisiones/` y plantilla de PR con autoría humano/agente.
 - **Educación**: portales de la UTP (eCampus, Virtual, Matrícula), Secretaría Virtual
   de la UP y universidades UNACHI, UDELAS, UMIP, USMA, UIP y Universidad del Istmo.
 - Rediseño de la página: tarjeta de estado general, indicadores clave, atajos por

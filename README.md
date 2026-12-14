@@ -144,6 +144,21 @@ docker compose up -d --build      # 9 servicios; las migraciones corren solas
 Sin token de Telegram el sistema funciona igual: los avisos quedan en el log.
 Comandos de desarrollo y pruebas: **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
+## Proyecto Final: desarrollo con un equipo de agentes de IA
+
+Este repositorio es también el Proyecto Final de *Tópicos Especiales II* (UTP). La
+pregunta del curso, cómo usar multiagentes de IA sin sacrificar calidad, se responde así:
+cada agente tiene un rol acotado, trabaja en su rama, y nada llega a `main` sin CI, sin
+la revisión de otro agente y sin la aprobación del director humano.
+
+| Qué | Dónde |
+|---|---|
+| Specs (outcome, arquitectura original y final, reglas de negocio, API, modelo de datos, criterios de aceptación, backlog) | [docs/specs/](docs/specs/README.md) |
+| Equipo de agentes, flujo y commits identificables | [docs/specs/agents.md](docs/specs/agents.md) · roles en [.claude/agents/](.claude/agents/) · skills en [.claude/skills/](.claude/skills/) |
+| **AI Development Log** | [docs/specs/ai-log.md](docs/specs/ai-log.md) |
+| Reportes de los agentes Revisor, Arquitecto y QA | [docs/revisiones/](docs/revisiones/) |
+| Servidor **MCP** (el estado de los servicios como herramientas para IA) | `uv run panastatus-mcp` · [contrato](docs/specs/api.md#2-servidor-mcp-para-asistentes-de-ia) · [ADR-0010](docs/adr/0010-servidor-mcp-de-solo-lectura.md) |
+
 ## Calidad y seguridad
 
 | Área | Qué se hace |
