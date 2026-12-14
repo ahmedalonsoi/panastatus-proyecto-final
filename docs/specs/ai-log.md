@@ -13,8 +13,8 @@ proyecto, los errores de la IA y las decisiones que no se le delegaron.
 
 | Indicador | Valor |
 |---|---|
-| Entradas registradas | 22 |
-| Respuestas o código **incorrectos** de la IA detectados y corregidos | 12 |
+| Entradas registradas | 24 |
+| Respuestas o código **incorrectos** de la IA detectados y corregidos | 14 |
 | Propuestas de la IA **rechazadas o modificadas** por el humano o el revisor | 3 |
 | Decisiones tomadas **por el humano** | 8 |
 | Cómo se detectaron los errores | Pruebas automatizadas, CI, linters, prueba contra el sistema real, agente Revisor y revisión humana |
@@ -45,6 +45,8 @@ proyecto, los errores de la IA y las decisiones que no se le delegaron.
 | 20 | 14-dic | Code review | Subagente **Revisor** | Revisar `feat/mcp-server` | 8 hallazgos; el más importante: un id como `../incidents` alcanzaba otras rutas de la API (verificado contra la API real) | 7 aceptados, **1 rechazado** (paralelizar 2 GET: no aporta). Reporte en `docs/revisiones/` |
 | 21 | 14-dic | Specs | Claude Code (Documentador) | Reglas de negocio con su prueba | Atribuyó reglas a pruebas que **no existían** (p. ej., `MONITOR_CONTACT`, silencio) | **Error** detectado al contrastar con los nombres reales de las pruebas; marcadas como pendientes en el backlog (#23) |
 | 22 | 14-dic | Specs | Claude Code (Documentador) | Modelo de datos | Afirmó que `checks` usa compresión de TimescaleDB; no está activada | **Error** detectado al revisar las migraciones; corregido y agregado al backlog (#24) |
+| 23 | 14-dic | Arquitectura | Subagente **Arquitecto** | Verificar que las specs dicen la verdad respecto al código | 15 discrepancias. La más grave: la meta "aviso en < 3 min" **no se cumple** con el intervalo real de 180 s (son ~3–6 min); además, un archivo mal citado y lecturas de `checks` mal descritas | **Errores del Documentador** corregidos; la meta incumplida se declara en `outcome.md` y pasa al backlog (#25). Reporte en `docs/revisiones/` |
+| 24 | 14-dic | Testing | Subagente **QA** | Verificar los 26 criterios de aceptación contra pruebas y sistema real | 73 pruebas en verde; las 22 pruebas citadas existen. 2 criterios no coincidían con la interfaz (texto del banner, dónde se ve "Caído desde") | **Errores de la spec** corregidos; criterios de integración y Telegram quedan para CI y demo. Reporte en `docs/revisiones/` |
 
 ## Ejemplos de respuestas incorrectas de la IA
 
@@ -58,6 +60,9 @@ proyecto, los errores de la IA y las decisiones que no se le delegaron.
    documentación se contrasta con el código.
 4. **Seguridad** (#20): el Desarrollador no validó un parámetro que se inserta en una URL;
    lo encontró el Revisor, un agente distinto con contexto limpio.
+5. **Una meta que el sistema no cumplía** (#23): la spec prometía avisos en < 3 min sin
+   comprobar los intervalos reales. Lo detectó el agente Arquitecto contrastando la spec
+   con `config/services.yaml`.
 
 ## Cambios propuestos por la IA y rechazados
 

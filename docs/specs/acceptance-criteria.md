@@ -11,8 +11,8 @@ el problema es mi internet o el servicio.*
 
 | # | Dado / Cuando / Entonces | Verificación |
 |---|---|---|
-| 1 | **Dado** que todos los servicios responden, **cuando** abro la página, **entonces** veo "Todos los servicios operativos". | `test_api.py::test_banner_general` + demo |
-| 2 | **Dado** un servicio caído, **cuando** abro la página, **entonces** el banner indica incidencia y el servicio aparece en rojo con "Caído desde". | `test_api.py::test_banner_general` + demo |
+| 1 | **Dado** que todos los servicios responden, **cuando** abro la página, **entonces** veo "Todos los servicios operan con normalidad". | `test_api.py::test_banner_general` (estado general de la API) + demo (texto y color) |
+| 2 | **Dado** un servicio caído, **cuando** abro la página, **entonces** el banner indica incidencia, el servicio aparece en rojo con la etiqueta "Caído" y, al abrirlo, "Caído desde". | `test_api.py::test_banner_general` (estado general de la API) + demo (texto y color) |
 | 3 | **Dado** cualquier estado, **cuando** veo un servicio, **entonces** su estado se muestra con color **y** texto (no solo color). | Revisión de UI (`StatusBadge.tsx`) |
 | 4 | **Dado** el archivo de configuración, **cuando** abro la página, **entonces** las categorías y servicios aparecen en el orden del YAML. | `test_api.py::test_servicios_en_orden_de_categorias_del_yaml` |
 
@@ -71,7 +71,7 @@ identificable, para no confundirlo con un ataque.*
 
 | # | Dado / Cuando / Entonces | Verificación |
 |---|---|---|
-| 1 | **Dado** un servicio con intervalo fuera de 60–300 s, **cuando** arranca el sistema, **entonces** la configuración se rechaza. | `test_checker.py::test_intervalos_fuera_de_1_a_5_minutos_se_rechazan` |
+| 1 | **Dado** un servicio con intervalo fuera de 60–300 s, **cuando** se carga la configuración, **entonces** se rechaza. | `test_checker.py::test_intervalos_fuera_de_1_a_5_minutos_se_rechazan` |
 | 2 | **Dado** un servicio pausado, **cuando** arranca el sistema, **entonces** su incidente abierto se cierra y su estado queda `unknown`. | `integration/test_db.py::test_pausar_un_servicio_cierra_su_incidente` |
 | 3 | **Dado** cualquier revisión, **cuando** sale la petición, **entonces** lleva un *User-Agent* con URL y contacto. | Revisión de código (`checker.py`) |
 

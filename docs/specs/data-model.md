@@ -14,11 +14,11 @@ erDiagram
     subscribers }o--o{ services : "sigue (arreglo de ids)"
 
     services {
-        text id PK "patrón a-z 0-9 -"
+        text id PK "patrón a-z 0-9 - (validado en config.py)"
         text name
         text category "bancos | gobierno | educacion | globales"
         text url
-        int interval_seconds "60 a 300"
+        int interval_seconds "60 a 300 (validado en config.py)"
         int slow_threshold_ms
         bool enabled
         text status "unknown | up | degraded | down"
@@ -71,7 +71,9 @@ erDiagram
 
 ## Volumen estimado
 
-28 servicios × 1 revisión cada 1–5 min ≈ **8 000–40 000 filas por día** en `checks`.
+Con la configuración actual (18 servicios cada 180 s y 10 cada 300 s) son **≈ 11 500 filas por día** en `checks` (máximo teórico con todo a 60 s: ≈ 40 000).
 Con retención de 180 días (TimescaleDB descarta *chunks* enteros de 7 días, sin `DELETE`
 fila por fila), cabe holgadamente en un servidor pequeño. Activar la compresión nativa
-de TimescaleDB queda en el backlog. La página y Power BI leen `checks_daily`, no las filas crudas.
+de TimescaleDB queda en el backlog. La barra de 90 días y `reporting.fact_service_daily` leen
+`checks_daily`; la latencia, la disponibilidad de 24 h y `fact_latency_hourly` leen `checks`
+acotado en el tiempo.

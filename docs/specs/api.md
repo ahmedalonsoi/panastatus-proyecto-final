@@ -7,13 +7,13 @@ generada por FastAPI desde los modelos Pydantic de `src/panastatus/api.py`).
 
 - Base local: `http://localhost:8080`. Caddy enruta `/api/*` y `/health` al contenedor `api`.
 - Formato: JSON; fechas en ISO 8601 UTC; disponibilidad como fracción de 0 a 1.
-- **Límite: 60 peticiones por minuto por IP** → `429 Too Many Requests`.
+- **Límite: 60 peticiones por minuto por IP** → `429 Too Many Requests` (`/health` está exento).
 - Sin autenticación porque todo lo que expone es público. No hay métodos de escritura.
 
 | Método y ruta | Parámetros | Devuelve |
 |---|---|---|
 | `GET /health` | — | `200 {"status":"ok","version":"0.1.0"}` si la API y la base responden; `503` si la base no |
-| `GET /api/about` | — | Versión y enlaces del proyecto |
+| `GET /api/about` | — | Contacto y *User-Agent* del bot (lo usa la página `/bot/`) |
 | `GET /api/summary` | — | Banner general: `overall` (`operational` / `degraded` / `outage`), conteo por estado y última revisión |
 | `GET /api/services` | — | Todos los servicios activos con su estado, en el orden de `config/services.yaml` |
 | `GET /api/services/{id}` | `id` | Lo anterior + disponibilidad `7d`, `30d` y `90d`; `404` si no existe |
@@ -59,7 +59,7 @@ use PanaStatus como herramienta. Decisión: [ADR-0010](../adr/0010-servidor-mcp-
 | `resumen_estado` | — | Estado general, conteo y lista de servicios caídos o lentos |
 | `listar_servicios` | `categoria` (opcional: id o nombre, sin importar mayúsculas) | Servicios con estado, latencia, disponibilidad 24 h y error |
 | `detalle_servicio` | `service_id` | Lo anterior + URL, días del certificado TLS y disponibilidad 7/30/90 días |
-| `incidentes_recientes` | `limite` (1–50, defecto 10), `service_id` (opcional) | Incidentes con inicio, fin, si sigue activo, duración en minutos y causa |
+| `incidentes_recientes` | `limite` (se ajusta a 1–50, defecto 10), `service_id` (opcional) | Incidentes con inicio, fin, si sigue activo, duración en minutos y causa |
 
 Errores (se devuelven como `ToolError` con un mensaje que el modelo puede explicar):
 

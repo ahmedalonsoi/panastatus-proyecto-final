@@ -43,8 +43,7 @@ flowchart LR
     end
 
     subgraph Compose["Docker Compose (local)"]
-        caddy["Caddy<br/>estáticos · proxy · cabeceras"]
-        web["Next.js estático<br/>TypeScript + Tailwind"]
+        web["web: Caddy + Next.js estático<br/>proxy /api · cabeceras de seguridad"]
         api["api<br/>FastAPI · 60 req/min"]
         worker["worker<br/>asyncio · máquina de estados"]
         bot["bot<br/>python-telegram-bot"]
@@ -62,17 +61,17 @@ flowchart LR
     claude(("API de Claude"))
     pbi["Power BI<br/>rol powerbi_reader"]
 
-    v --> caddy --> web
-    caddy -->|/api| api --> db
-    ai --> mcp -->|HTTP GET /api| caddy
-    worker -->|GET cada 1–5 min| sites
+    v --> web -->|/api| api --> db
+    ai --> mcp -->|HTTP GET /api| web
+    worker -->|GET cada 3–5 min| sites
     worker --> db
     worker -->|avisos| tg --> tgu
     tgu --> tg --> bot --> db
     worker -->|borrador de post-mortem| claude
     migrate --> db
     db -->|esquema reporting| pbi
-    api & worker & bot -->|OTLP| alloy
+    api & worker & bot -->|OTLP: métricas| alloy
+    Compose -.->|stdout de los contenedores: logs| alloy
     prom & loki --> graf -->|alertas internas| tg
 ```
 
@@ -85,5 +84,5 @@ flowchart LR
 | Página | Next.js **o** Astro | Next.js exportado estático, servido por Caddy | Sin servidor Node en producción ([ADR-0005](../adr/0005-frontend-estatico-servido-por-caddy.md)) |
 | Migraciones | No contempladas | Servicio `migrate` que corre antes que todo | Esquema versionado e idempotente (CI lo prueba dos veces) |
 | Nube | Oracle Cloud con OpenTofu | **Local con Docker Compose**; OpenTofu listo para después | Decisión humana: sin acceso a la cuenta de Oracle; el código de infraestructura se conserva |
-| Categorías | Bancos, gobierno, educación, globales | Igual, y Educación ampliada con portales UTP y 7 universidades | Pedido del director del proyecto |
+| Categorías | Bancos, gobierno, educación, globales | Igual, y Educación ampliada con portales UTP y 7 universidades activas (una más pausada) | Pedido del director del proyecto |
 | Power BI | Consulta directa a la base | Esquema `reporting` y rol sin acceso a suscriptores | Privacidad por diseño |

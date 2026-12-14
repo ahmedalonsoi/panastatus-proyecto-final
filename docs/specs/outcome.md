@@ -30,10 +30,10 @@ qué tan confiable es cada servicio.
 | Métrica | Meta | Cómo se mide |
 |---|---|---|
 | Servicios monitoreados | 15 a 25 | `config/services.yaml` (hoy: 29 definidos, 28 activos) |
-| Tiempo desde la caída hasta el aviso | < 3 min | 2 revisiones × intervalo (60–90 s en bancos y gobierno) |
+| Tiempo desde la caída hasta el aviso | < 3 min | 2 revisiones × intervalo. **Hoy no se cumple:** con 180 s en bancos y gobierno son ~3–6 min; para cumplirla hay que bajar esos servicios a 60–90 s (backlog #25) |
 | Falsas alarmas | < 5 % de los avisos | Incidentes cerrados en ≤ 1 revisión / total |
 | Disponibilidad del propio monitor | ≥ 99,5 % | SLO en [docs/slo.md](../slo.md), panel de Grafana |
-| Calidad del código | CI en verde en cada PR | Ruff, mypy, pytest (cobertura ≥ 45 %), Vitest, gitleaks, Trivy |
+| Calidad del código | CI en verde en cada PR | Ruff, mypy, pytest (cobertura ≥ 45 %), Vitest y gitleaks en cada PR; Trivy en el CD |
 
 ## Fuera de alcance
 

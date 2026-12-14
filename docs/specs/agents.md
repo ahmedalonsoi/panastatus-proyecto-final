@@ -84,7 +84,7 @@ Cada commit dice **quién lo hizo**:
 |---|---|---|
 | **Agente** | *Trailer* `Co-Authored-By: Claude …` y `Agente: <rol>` | `feat(mcp): servidor MCP…` · `Agente: desarrollador` |
 | **Agente revisado** | Además, `Revisado-por: agente revisor` | `fix(mcp): validar ids…` |
-| **Humano** | Sin *trailer* de IA; *merge* de PR hecho por el director en GitHub | `Merge pull request #25 from …` |
+| **Humano** | Sin *trailer* de IA: los *merges*. Hasta el 25-nov, `Merge branch '…'` local; desde `feat/mcp-server`, el *merge* del PR en GitHub | `Merge pull request #… from …` |
 
 Ver todos los commits con participación de agentes:
 
