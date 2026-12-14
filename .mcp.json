@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "panastatus": {
+      "command": "uv",
+      "args": ["run", "panastatus-mcp"],
+      "env": { "PANASTATUS_API_URL": "http://localhost:8080" }
+    }
+  }
+}
