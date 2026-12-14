@@ -15,7 +15,7 @@ proyecto, los errores de la IA y las decisiones que no se le delegaron.
 |---|---|
 | Entradas registradas | 22 |
 | Respuestas o código **incorrectos** de la IA detectados y corregidos | 12 |
-| Propuestas de la IA **rechazadas o modificadas** por el humano o el revisor | 5 |
+| Propuestas de la IA **rechazadas o modificadas** por el humano o el revisor | 3 |
 | Decisiones tomadas **por el humano** | 8 |
 | Cómo se detectaron los errores | Pruebas automatizadas, CI, linters, prueba contra el sistema real, agente Revisor y revisión humana |
 
@@ -32,7 +32,7 @@ proyecto, los errores de la IA y las decisiones que no se le delegaron.
 | 7 | 24-nov | CI/CD | Claude Code | Diagnosticar el fallo de Trivy en CI | Diagnóstico: falso positivo (texto de ejemplo del SDK de Anthropic parecía una clave de GCP) | **Aceptado:** Trivy escanea solo vulnerabilidades y gitleaks cubre secretos; imagen sin caché (505 → 396 MB) |
 | 8 | 24-nov | Repositorio | Claude Code | Hacer *push* a GitHub | Intentó autenticarse desde una terminal no interactiva y falló | **Humano:** el director hizo el *push* desde su terminal; desde entonces cada *push* requiere su OK |
 | 9 | 24-nov | Requerimientos | Claude Code | Categoría Educación con portales UTP y otras universidades | Investigó y agregó eCampus, Virtual, Matrícula y 7 universidades | **Pedido y validado por el director** |
-| 10 | 24-nov | Testing | Claude Code | Investigar por qué la Universidad Latina salía "caída" | Causa: el sitio no envía el certificado intermedio (los navegadores lo completan, httpx no) | **Rechazado** desactivar la verificación TLS (inseguro). **Decisión:** pausar el servicio documentando el motivo (ADR-0009) |
+| 10 | 24-nov | Testing | Claude Code | Investigar por qué la Universidad Latina salía "caída" | Causa: el sitio no envía el certificado intermedio (los navegadores lo completan, httpx no) | **Decisión humana:** no debilitar la verificación TLS (inseguro); pausar el servicio documentando el motivo (ADR-0009) |
 | 11 | 24-nov | Desarrollo | Claude Code | API de servicios | Ordenaba alfabéticamente, ignorando el orden del YAML; al pausar, el incidente quedaba "en curso" para siempre | **Errores de la IA** detectados al revisar la página; corregidos con pruebas (`3a91b02`) |
 | 12 | 24-nov | UX/UI | Claude Code | Rediseño de la página | Usó `Date.now()` durante el render (componente impuro) | **Error** detectado por ESLint; corregido |
 | 13 | 25-nov | Calidad | Claude Code | Activar mypy | Su propio código tenía **51 errores de tipos** | Corregidos todos (plugin de Pydantic, *helpers* tipados en el bot) |
@@ -61,13 +61,15 @@ proyecto, los errores de la IA y las decisiones que no se le delegaron.
 
 ## Cambios propuestos por la IA y rechazados
 
-| Propuesta | Por qué se rechazó |
-|---|---|
-| Desactivar la verificación TLS para la Universidad Latina (#10) | Inseguro y daría resultados distintos a los de un navegador; se pausó el servicio |
-| Desplegar en Oracle Cloud (#6) | Sin acceso a la cuenta; se priorizó el sistema local completo |
-| Paralelizar los 2 GET de `resumen_estado` (#20) | Complejidad sin beneficio real en uso local |
-| Kubernetes para el despliegue | Excesivo para un solo servidor ([ADR-0008](../adr/0008-docker-compose-en-un-servidor.md)) |
-| Publicar post-mortems generados por IA automáticamente | Siempre requieren aprobación humana ([ADR-0007](../adr/0007-ia-con-revision-humana.md)) |
+| Propuesta | Quién la rechazó | Por qué |
+|---|---|---|
+| Desplegar en Oracle Cloud como mejor opción calidad-precio (#6) | Director | Sin acceso a la cuenta; se priorizó el sistema local completo |
+| Paralelizar los 2 GET de `resumen_estado` (sugerencia del Revisor, #20) | Agente Desarrollador, con visto bueno del director en el PR | Complejidad sin beneficio real en uso local |
+| Hacer una petición extra para comprobar que el servicio existe en `incidentes_recientes` (Revisor, #20) | Agente Desarrollador (aceptado solo en parte) | Se valida el formato y se documenta; una petición extra por llamada no compensa |
+
+Por diseño, el sistema tampoco deja que la IA actúe sola donde importa: los
+post-mortems generados por IA nunca se publican sin aprobación humana
+([ADR-0007](../adr/0007-ia-con-revision-humana.md)).
 
 ## Decisiones tomadas por el humano
 
