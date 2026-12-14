@@ -40,6 +40,14 @@ Universidad Latina pausada (cadena TLS incompleta). Documentación senior: docs/
 docs/adr/ (ADR 0001–0009), SECURITY.md, CONTRIBUTING.md, CHANGELOG.md.
 Opcional pendiente: ANTHROPIC_API_KEY, .pbix de Power BI, despliegue cuando haya nube.
 
+## Equipo de agentes (Proyecto Final, Tópicos Especiales II)
+
+Roles en `.claude/agents/` (arquitecto, desarrollador, revisor, qa, documentador) y
+skills en `.claude/skills/`. El director del proyecto es humano y aprueba cada PR.
+Flujo, commits identificables y MCP: `docs/specs/agents.md`. Specs: `docs/specs/`.
+Registra en `docs/specs/ai-log.md` (skill `registrar-ai-log`) todo error o propuesta
+rechazada de la IA.
+
 ## Convenciones de trabajo
 - Una rama por cambio, commits convencionales en español (feat:, fix:, chore:...), merge --no-ff a main. Sin push sin permiso.
 - Antes de commit: `pre-commit run --all-files`, `uv run mypy`, `uv run pytest -m "not integration"` y, si se tocó frontend/,
