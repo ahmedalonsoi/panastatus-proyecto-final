@@ -21,3 +21,4 @@ Reglas:
 | [0007](0007-ia-con-revision-humana.md) | Post-mortems con IA solo con aprobación humana | Aceptado |
 | [0008](0008-docker-compose-en-un-servidor.md) | Docker Compose en un servidor, no Kubernetes | Aceptado |
 | [0009](0009-monitoreo-responsable.md) | Reglas de monitoreo responsable validadas en código | Aceptado |
+| [0010](0010-servidor-mcp-de-solo-lectura.md) | Servidor MCP de solo lectura sobre la API pública | Aceptado |

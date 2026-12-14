@@ -17,7 +17,11 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http>=1.45",
     "opentelemetry-instrumentation-fastapi>=0.66b2",
     "anthropic>=2.12",
+    "mcp>=2.3",                 # servidor MCP: el estado como herramientas para IA
 ]
+
+[project.scripts]
+panastatus-mcp = "panastatus.mcp_server:main"  # servidor MCP (stdio) para asistentes de IA
 
 [dependency-groups]
 dev = [
