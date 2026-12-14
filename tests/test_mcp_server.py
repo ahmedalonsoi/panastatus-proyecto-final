@@ -33,7 +33,7 @@ def _svc(id_: str, status: str = "up", category: str = "bancos", label: str = "�
 
 
 SERVICES = [
-    _svc("bac"),
+    _svc("bac-panama"),
     _svc("css", "down", "gobierno", "🏛️ Gobierno"),
     _svc("utp", "degraded", "educacion", "🎓 Educación"),
 ]
@@ -92,13 +92,13 @@ async def test_listar_filtra_por_id_o_nombre_de_categoria(categoria):
 
 @respx.mock
 async def test_detalle_normaliza_el_id_y_trae_disponibilidad():
-    route = respx.get(f"{API_URL}/api/services/bac").mock(
+    route = respx.get(f"{API_URL}/api/services/bac-panama").mock(
         return_value=httpx.Response(
             200, json={**SERVICES[0], "uptime": {"7d": 0.99, "30d": 0.995, "90d": None}}
         )
     )
 
-    out = await _call("detalle_servicio", {"service_id": "  BAC "})
+    out = await _call("detalle_servicio", {"service_id": "  BAC-Panama "})
 
     assert route.called
     assert out["disponibilidad"]["7d"] == 0.99
@@ -175,3 +175,69 @@ def test_url_de_la_api_configurable(monkeypatch):
     finally:
         monkeypatch.delenv("PANASTATUS_API_URL")
         importlib.reload(mcp_server)
+
+
+# --- Casos agregados tras la revisión del agente Revisor (docs/revisiones/) ---
+
+
+@respx.mock
+@pytest.mark.parametrize("malo", ["../incidents", "../../health", "bac/latency", "bac?x=1", "a"])
+async def test_id_invalido_no_llega_a_otras_rutas(malo):
+    api = respx.get(url__startswith=API_URL).mock(return_value=httpx.Response(200, json={}))
+
+    with pytest.raises(ToolError, match="no es un id de servicio válido"):
+        await server.call_tool("detalle_servicio", {"service_id": malo})
+    with pytest.raises(ToolError, match="no es un id de servicio válido"):
+        await server.call_tool("incidentes_recientes", {"service_id": malo})
+    assert not api.called
+
+
+@respx.mock
+async def test_error_5xx_generico():
+    respx.get(f"{API_URL}/api/services").mock(return_value=httpx.Response(503))
+
+    with pytest.raises(ToolError, match="503"):
+        await server.call_tool("listar_servicios", {})
+
+
+@respx.mock
+async def test_respuesta_que_no_es_json_o_cambio_de_campos():
+    respx.get(f"{API_URL}/api/services").mock(return_value=httpx.Response(200, text="<html>"))
+    with pytest.raises(ToolError, match="Respuesta inesperada"):
+        await server.call_tool("listar_servicios", {})
+
+    respx.get(f"{API_URL}/api/services").mock(return_value=httpx.Response(200, json=[{"id": "x"}]))
+    with pytest.raises(ToolError, match="Respuesta inesperada"):
+        await server.call_tool("listar_servicios", {})
+
+
+@respx.mock
+async def test_404_fuera_de_detalle_apunta_a_la_configuracion():
+    respx.get(f"{API_URL}/api/summary").mock(return_value=httpx.Response(404))
+
+    with pytest.raises(ToolError, match="PANASTATUS_API_URL"):
+        await server.call_tool("resumen_estado", {})
+
+
+@respx.mock
+@pytest.mark.parametrize("limite", [0, -5])
+async def test_limite_bajo_sube_a_uno(limite):
+    route = respx.get(f"{API_URL}/api/incidents").mock(return_value=httpx.Response(200, json=[]))
+
+    assert await _call("incidentes_recientes", {"limite": limite}) == []
+    assert route.calls.last.request.url.params["limit"] == "1"
+
+
+@respx.mock
+async def test_categoria_sin_coincidencias_y_unknown_no_es_problema():
+    services = [*SERVICES, _svc("nuevo", "unknown")]
+    respx.get(f"{API_URL}/api/services").mock(return_value=httpx.Response(200, json=services))
+    respx.get(f"{API_URL}/api/summary").mock(
+        return_value=httpx.Response(
+            200, json={"overall": "outage", "counts": {}, "last_checked_at": None}
+        )
+    )
+
+    assert await _call("listar_servicios", {"categoria": "no-existe"}) == []
+    resumen = await _call("resumen_estado")
+    assert "nuevo" not in [s["id"] for s in resumen["con_problemas"]]

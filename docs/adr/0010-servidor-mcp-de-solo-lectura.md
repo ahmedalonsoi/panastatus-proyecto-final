@@ -19,6 +19,8 @@ caído o no. El estándar para conectar herramientas y datos a un modelo es **MC
 - **Consulta la API pública**, no la base de datos: hereda el límite de 60 peticiones
   por minuto y es imposible que exponga datos privados (suscriptores del bot).
 - Todas las herramientas se marcan `read_only_hint=True`: no cambian nada.
+- Los `service_id` se validan con el patrón de `config/services.yaml` antes de armar la
+  URL, para que no se pueda llegar a otras rutas de la API.
 - Transporte **stdio**: el cliente lo lanza como subproceso; no abre ningún puerto.
 - Errores con `ToolError` y mensajes accionables ("¿Está corriendo docker compose up?")
   para que el modelo explique el problema en vez de inventar una respuesta.
@@ -36,4 +38,5 @@ caído o no. El estándar para conectar herramientas y datos a un modelo es **MC
 
 - Cualquier cliente MCP puede usar PanaStatus como herramienta sin código extra.
 - Si la API cambia sus campos, el MCP debe actualizarse: lo cubren las pruebas de
-  `tests/test_mcp_server.py` (11 casos con la API simulada).
+  `tests/test_mcp_server.py` (22 casos con la API simulada, incluidos ids maliciosos
+  como `../incidents`).
