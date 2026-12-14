@@ -48,8 +48,8 @@ lo hace destacar, **P3** = mejora futura. Estado: ✅ hecho · 🔄 en curso · 
 | Issue | Historia | Prioridad | Estado | Rama |
 |---|---|---|---|---|
 | #12 | Borradores de post-mortem con Claude y aprobación humana (HU-4) | P2 | ✅ | `feat/postmortems` |
-| #13 | **Servidor MCP** para consultar el estado desde un asistente de IA (HU-5) | P2 | 🔄 PR | `feat/mcp-server` |
-| #14 | Equipo de agentes con roles, skills y AI Development Log | P2 | 🔄 PR | `chore/agentes-ia`, `docs/specs` |
+| #13 | **Servidor MCP** para consultar el estado desde un asistente de IA (HU-5) | P2 | ✅ PR #26 | `feat/mcp-server` |
+| #14 | Equipo de agentes con roles, skills y AI Development Log | P2 | ✅ PR #27, #28 | `chore/agentes-ia`, `docs/specs` |
 
 ## Épica 5: Calidad, operación y entrega (P1–P2)
 
@@ -59,7 +59,7 @@ lo hace destacar, **P3** = mejora futura. Estado: ✅ hecho · 🔄 en curso · 
 | #15b | Capa de reportes para Power BI e infraestructura como código | P2 | ✅ | `feat/reporting`, `feat/infra-oracle` |
 | #16 | CI: Ruff, mypy, pytest, integración, Vitest, gitleaks | P1 | ✅ | `chore/calidad` |
 | #17 | CD con Trivy, imágenes multi-arquitectura y *rollback* | P2 | ✅ | `feat/deploy`, `fix/ci-trivy` |
-| #18 | Specs del producto | P1 | 🔄 PR | `docs/specs` |
+| #18 | Specs del producto | P1 | ✅ PR #27 | `docs/specs` |
 
 ## Pendiente (P3)
 
